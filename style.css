@@ -1,0 +1,28 @@
+/* 自己紹介のアイコン */
+.reveal .profile {
+  text-align: center;
+  font-size: 1.4em;
+}
+.reveal img.avatar {
+  width: 80%;
+  border-radius: 50%;
+}
+
+/* 段組みの中身を縦中央に揃える */
+.reveal .columns.vcenter {
+  display: flex;
+  align-items: center;
+}
+
+/* スクリーンショットは枠を付けて画面内に収める */
+.reveal img.screenshot,
+.reveal video.screenshot {
+  max-height: 560px;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+}
+
+/* 長いURLを折り返す */
+.reveal .slides a {
+  overflow-wrap: anywhere;
+}

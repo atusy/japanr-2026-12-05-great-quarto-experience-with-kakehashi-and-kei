@@ -1,11 +1,30 @@
 ---
 title: "架け橋の景観"
+subtitle: "Quartoのスライドで定義ジャンプする"
 author: "atusy"
-format: revealjs
+format:
+  revealjs:
+    css: style.css
+    slide-number: true
+    hash-type: number
+    code-line-numbers: false
+    fig-align: center
+knitr:
+  opts_chunk:
+    dev: ragg_png
 ---
 
-# ![height:1em](images/headphone.jpg) atusy
+## 自己紹介 {.smaller}
 
+:::: {.columns .vcenter}
+
+::: {.column width="30%" .profile}
+![](images/headphone.jpg){.avatar}
+
+**atusy**
+:::
+
+::: {.column width="70%"}
 - 現職
     - At Mark Inc. (<https://attm.co.jp/>)
     - 人材マッチングサービスの開発
@@ -16,30 +35,45 @@ format: revealjs
 - 好きなもの
     - Neovim
     - コーヒー（焙煎からやる）
+:::
+
+::::
 
 
-# 著書: Rが生産性を高める (2022)
+## 著書
+
+:::: {.columns .vcenter}
+
+::: {.column width="40%"}
+![](images/r-seisansei.jpg){height=480px}
+:::
+
+::: {.column width="60%"}
+**Rが生産性を高める**
 
 〜データ分析ワークフロー効率化の実践
 
-![height:10em](https://gihyo.jp/assets/images/cover/2022/9784297125240.jpg)
+技術評論社 (2022)
+:::
+
+::::
 
 
-# フォローよろしく！
+## フォローよろしく！
 
 - <https://x.com/Atsushi776>
 - <https://blog.atusy.net>
 - <https://github.com/atusy>
 
 
-# パワポとかでレポートはつらいよね
+## パワポとかでレポートはつらいよね
 
 * 分析結果のコピペの手間・更新漏れ
 * 再現方法の散逸
 * 考察の書き漏らし・忘却
 
 
-# そこでQuarto
+## そこでQuarto
 
 Quartoやlitedownでレポートをコーディング
 
@@ -47,14 +81,21 @@ Quartoやlitedownでレポートをコーディング
 
 ```{r}
 #| echo: true
+#| output-location: column
+#| fig-width: 5
+#| fig-height: 3.5
 ggplot2::ggplot(penguins) +
-  ggplot2::aes(bill_len, bill_dep, color = species) +
+  ggplot2::aes(
+    bill_len, bill_dep,
+    color = species
+  ) +
   ggplot2::geom_point()
 ```
 
 Gentooはくちばしが細長く、Chinstrapは長くて太いな
 
-# Quartoとかで困りがちなこと
+
+## Quartoとかで困りがちなこと
 
 1. 結果をプレビューできるエディタが限られる
 2. 編集支援を受けられるエディタが限られる
@@ -62,9 +103,10 @@ Gentooはくちばしが細長く、Chinstrapは長くて太いな
 3. レポートの可視化は便利だけど関数定義などを深掘りしにくい
 4. 新しいフォーマットが出るたびに同じ問題が発生
 
-今日の主題は2〜4
+今日の主題は2〜4 {.fragment}
 
-# 編集支援ってなに？
+
+## 編集支援ってなに？
 
 * 入力補完
 * 定義ジャンプ
@@ -72,9 +114,10 @@ Gentooはくちばしが細長く、Chinstrapは長くて太いな
 
 など、言語によらず欲しくなる機能群
 
-PositronやRStudioは独自の仕組みを持ち、他のエディタに応用できない
+PositronやRStudioは独自の仕組みを持ち、他のエディタに応用しにくい
 
-# フレームワーク化すれば？
+
+## フレームワーク化すれば？
 
 ですよね！！
 
@@ -82,7 +125,8 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 クライアント（エディタなど）がサーバーにどうリクエストすると、どんなレスポンスをもらえるか定義してる
 
-# LSPを実装した言語サーバーたち
+
+## LSPを実装した言語サーバーたち
 
 * R
     * [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)
@@ -93,7 +137,8 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 など
 
-# じゃあQuartoも救われる？
+
+## じゃあQuartoも救われる？
 
 * [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)や[jolars/panache](https://github.com/jolars/panache)はR MarkdownやQuartoをサポート
 * でも……
@@ -101,19 +146,22 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
     * [jolars/panache](https://github.com/jolars/panache)はチャンクの整形や診断くらいしかできない
 * もちろんこれらのアプローチは新フォーマットが出たら丸っと作りなおし
 
-# Positronが言語サーバー出してよ
+
+## Positronがんばれ！
 
 それはそう……
 
-実はPositronはArkという言語サーバーを使っているがPositron専用
+でも大人の事情とかあるんちゃうかな
 
-Oakっていうのに分離する構想はあるらしい
+同じことできるならPositronじゃなくていいって言われるとつらい
 
-# どうしよ？
+
+## どうしよ？ {.center}
 
 [atusy/kakehashi](https://github.com/atusy/kakehashi)を使おう
 
-# [atusy/kakehashi](https://github.com/atusy/kakehashi)？！
+
+## [atusy/kakehashi](https://github.com/atusy/kakehashi)？！
 
 * 最高のエディタ体験の架け橋になるべく作った
 * 言語サーバーをプロキシする言語サーバー
@@ -122,7 +170,8 @@ Oakっていうのに分離する構想はあるらしい
 
 つまり、Quartoの中のRだろうがPythonだろうが扱える
 
-# 他とどう違う？
+
+## 他とどう違う？
 
 * R以外の任意の言語に対応可能
     * プロキシ先となる言語サーバーが必要
@@ -130,18 +179,21 @@ Oakっていうのに分離する構想はあるらしい
     * プロキシ先となる言語サーバーの機能次第
 * 対応フォーマットはパーサーを追加するだけで増やせる
 
-# 実行結果のプレビューは？
+
+## 実行結果のプレビューは？ {.center}
 
 ごめん、まだできない……
 
-# VSCodeやPositronでも使える
+
+## VSCodeやPositronでも使える
 
 * VSCode向け
     * <https://marketplace.visualstudio.com/items?itemName=atusy.kakehashi>
 * PositronなどVSCode派生系向け
     * <https://open-vsx.org/extension/atusy/kakehashi>
 
-# AI時代にエディタいる？
+
+## AI時代にエディタいる？
 
 いらん人もいるかもね
 
@@ -154,7 +206,8 @@ type Param = { id: string };
 type Resp = { name: string; age: number };
 ```
 
-# じゃあkakehashiいらん？
+
+## じゃあkakehashiいらん？
 
 まあ待て
 
@@ -164,7 +217,8 @@ type Resp = { name: string; age: number };
     * この関数ってどんな分析する関数なの？
     * 自力でも探せるけど焦るとろくなことがない
 
-# kei（景） = ビューア × kakehashi
+
+## kei（景） = ビューア × kakehashi
 
 架け橋から見える景観
 
@@ -174,16 +228,66 @@ type Resp = { name: string; age: number };
 * downlitも似たことできるけど、あれはドキュメントへのリンク
 
 
-# Positronでもkeiは便利
+## 例えばこんな分析を書いたとして
+
+```{r}
+#| echo: true
+#' くちばしの長さと太さの比を列に足す
+add_bill_ratio <- function(data) {
+  transform(data, bill_ratio = bill_len / bill_dep)
+}
+```
+
+
+## 別のスライドで使うと……
+
+```{r}
+#| echo: true
+penguins |>
+  add_bill_ratio() |>
+  aggregate(bill_ratio ~ species, data = _, FUN = mean)
+```
+
+`add_bill_ratio`ってなんだっけ？
+
+
+## このスライドをkeiで開くと……
+
+```{=html}
+<video class="screenshot" src="demo/kei-demo.mp4" controls muted loop data-autoplay></video>
+```
+
+
+## hover
+
+![](images/kei-hover.png){.screenshot}
+
+
+## 定義をその場で覗く（Peek）
+
+![](images/kei-peek.png){.screenshot}
+
+
+## 定義へ移動
+
+![](images/kei-definition.png){.screenshot}
+
+
+## Positronでもkeiは便利
 
 * エクステンションも開発中
 * reveal.jsなどのプレビューから定義ジャンプするとソースファイルをPositron内で開ける
 
-
+::: notes
 ```sh
 /Applications/Positron.app/Contents/Resources/app/bin/code --extensionDevelopmentPath="$PWD/extension" .
 ```
+:::
 
-# ENJOY!
+
+## ENJOY! {.center}
 
 他にkakehashiでこんなことできる？ってアイデア待ってます
+
+* <https://github.com/atusy/kakehashi>
+* <https://github.com/atusy/kei>

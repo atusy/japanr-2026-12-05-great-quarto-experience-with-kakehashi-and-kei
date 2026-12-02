@@ -1,6 +1,9 @@
 ---
-title: "架け橋の景観"
-subtitle: "Quartoのスライドで定義ジャンプする"
+title: |
+  最高のQuarto執筆体験\
+  の架け橋を作るぞ
+pagetitle: "最高のQuarto執筆体験の架け橋を作るぞ"
+subtitle: "kakehashi & kei"
 author: "atusy"
 format:
   revealjs:

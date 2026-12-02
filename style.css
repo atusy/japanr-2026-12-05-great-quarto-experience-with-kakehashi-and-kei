@@ -93,3 +93,31 @@
 .reveal .slides section > h2 {
   margin-bottom: 0.7em;
 }
+
+/* ---- タイトルスライド ---- */
+/* サブタイトルは扱うツール名なので、等幅・アクセント色で名前の行と見分ける */
+.reveal .quarto-title-block .subtitle {
+  margin-top: 0.4em;
+  font-family: var(--r-code-font);
+  font-weight: bold;
+  font-size: 1.1em;
+  color: var(--r-link-color);
+}
+
+/* 名前はアイコンと並べて一つの署名にする */
+.reveal .quarto-title-block .quarto-title-authors {
+  margin-top: 1.6em;
+}
+.reveal .quarto-title-block .quarto-title-author-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+}
+.reveal .quarto-title-block .quarto-title-author-name::before {
+  content: "";
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: url("images/headphone.jpg") center / cover;
+}

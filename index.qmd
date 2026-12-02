@@ -1,0 +1,189 @@
+---
+title: "架け橋の景観"
+author: "atusy"
+format: revealjs
+---
+
+# ![height:1em](images/headphone.jpg) atusy
+
+- 現職
+    - At Mark Inc. (<https://attm.co.jp/>)
+    - 人材マッチングサービスの開発
+    - Engineering Manager兼Dev
+- 経歴
+    - 地質コンサル → データサイエンティスト → BEエンジニア → フルスタックエンジニア → now
+    - 福岡女子大学でキャリア講師として呼んでいただいたりも
+- 好きなもの
+    - Neovim
+    - コーヒー（焙煎からやる）
+
+
+# 著書: Rが生産性を高める (2022)
+
+〜データ分析ワークフロー効率化の実践
+
+![height:10em](https://gihyo.jp/assets/images/cover/2022/9784297125240.jpg)
+
+
+# フォローよろしく！
+
+- <https://x.com/Atsushi776>
+- <https://blog.atusy.net>
+- <https://github.com/atusy>
+
+
+# パワポとかでレポートはつらいよね
+
+* 分析結果のコピペの手間・更新漏れ
+* 再現方法の散逸
+* 考察の書き漏らし・忘却
+
+
+# そこでQuarto
+
+Quartoやlitedownでレポートをコーディング
+
+コード・結果・解釈を一元管理してスライドなどにできる
+
+```{r}
+#| echo: true
+ggplot2::ggplot(penguins) +
+  ggplot2::aes(bill_len, bill_dep, color = species) +
+  ggplot2::geom_point()
+```
+
+Gentooはくちばしが細長く、Chinstrapは長くて太いな
+
+# Quartoとかで困りがちなこと
+
+1. 結果をプレビューできるエディタが限られる
+2. 編集支援を受けられるエディタが限られる
+    * 補完とか定義ジャンプとか
+3. レポートの可視化は便利だけど関数定義などを深掘りしにくい
+4. 新しいフォーマットが出るたびに同じ問題が発生
+
+今日の主題は2〜4
+
+# 編集支援ってなに？
+
+* 入力補完
+* 定義ジャンプ
+* ヘルプの表示
+
+など、言語によらず欲しくなる機能群
+
+PositronやRStudioは独自の仕組みを持ち、他のエディタに応用できない
+
+# フレームワーク化すれば？
+
+ですよね！！
+
+そのための**Language Server Protocol (LSP)** 仕様がある（[v3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)）
+
+クライアント（エディタなど）がサーバーにどうリクエストすると、どんなレスポンスをもらえるか定義してる
+
+# LSPを実装した言語サーバーたち
+
+* R
+    * [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)
+    * [jolars/arity](https://github.com/jolars/arity)
+* Python
+    * [astral-sh/ty](https://github.com/astral-sh/ty)
+    * [DetachHead/basedpyright](https://github.com/DetachHead/basedpyright)
+
+など
+
+# じゃあQuartoも救われる？
+
+* [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)や[jolars/panache](https://github.com/jolars/panache)はR MarkdownやQuartoをサポート
+* でも……
+    * [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)はR言語チャンクしか扱えない
+    * [jolars/panache](https://github.com/jolars/panache)はチャンクの整形や診断くらいしかできない
+* もちろんこれらのアプローチは新フォーマットが出たら丸っと作りなおし
+
+# Positronが言語サーバー出してよ
+
+それはそう……
+
+実はPositronはArkという言語サーバーを使っているがPositron専用
+
+Oakっていうのに分離する構想はあるらしい
+
+# どうしよ？
+
+[atusy/kakehashi](https://github.com/atusy/kakehashi)を使おう
+
+# [atusy/kakehashi](https://github.com/atusy/kakehashi)？！
+
+* 最高のエディタ体験の架け橋になるべく作った
+* 言語サーバーをプロキシする言語サーバー
+    * エディタ <-> kakehashi <-> その他の言語サーバー
+* チャンクなどを検出し、適切な言語サーバーにリクエストを中継できる
+
+つまり、Quartoの中のRだろうがPythonだろうが扱える
+
+# 他とどう違う？
+
+* R以外の任意の言語に対応可能
+    * プロキシ先となる言語サーバーが必要
+* 補完、定義ジャンプ、整形など様々な機能に対応
+    * プロキシ先となる言語サーバーの機能次第
+* 対応フォーマットはパーサーを追加するだけで増やせる
+
+# 実行結果のプレビューは？
+
+ごめん、まだできない……
+
+# VSCodeやPositronでも使える
+
+* VSCode向け
+    * <https://marketplace.visualstudio.com/items?itemName=atusy.kakehashi>
+* PositronなどVSCode派生系向け
+    * <https://open-vsx.org/extension/atusy/kakehashi>
+
+# AI時代にエディタいる？
+
+いらん人もいるかもね
+
+atusyはもっぱらプロンプトエディタと化してる
+
+それでもTypeScriptで型定義とか使って会話を補助してる
+
+```ts
+type Param = { id: string };
+type Resp = { name: string; age: number };
+```
+
+# じゃあkakehashiいらん？
+
+まあ待て
+
+* ソースコード書くときはいらんかも
+* でも結果を読むときは欲しいかも
+    * この変数ってどんな定義なの？
+    * この関数ってどんな分析する関数なの？
+    * 自力でも探せるけど焦るとろくなことがない
+
+# kei（景） = ビューア × kakehashi
+
+架け橋から見える景観
+
+* 11/26に開発開始
+* ブラウザ上で動くビューア
+* reveal.jsとかの中でも定義ジャンプやhoverができる！！
+* downlitも似たことできるけど、あれはドキュメントへのリンク
+
+
+# Positronでもkeiは便利
+
+* エクステンションも開発中
+* reveal.jsなどのプレビューから定義ジャンプするとソースファイルをPositron内で開ける
+
+
+```sh
+/Applications/Positron.app/Contents/Resources/app/bin/code --extensionDevelopmentPath="$PWD/extension" .
+```
+
+# ENJOY!
+
+他にkakehashiでこんなことできる？ってアイデア待ってます

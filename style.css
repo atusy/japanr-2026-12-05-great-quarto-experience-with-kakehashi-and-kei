@@ -26,3 +26,61 @@
 .reveal .slides a {
   overflow-wrap: anywhere;
 }
+
+/* ---- 箇条書き ---- */
+.reveal .slides li {
+  margin: 0.3em 0;
+  line-height: 1.4;
+}
+
+/* 箇条書きのマーカーは色を付けて本文と区別する */
+.reveal .slides ul > li::marker {
+  color: var(--r-link-color);
+}
+
+/* 番号付きリストは番号を丸いバッジにして目立たせる */
+.reveal .slides ol {
+  list-style: none;
+  counter-reset: item;
+  margin-left: 0;
+  padding-left: 0;
+}
+.reveal .slides ol > li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 1.7em;
+}
+.reveal .slides ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 1.3em;
+  height: 1.3em;
+  line-height: 1.3em;
+  border-radius: 50%;
+  background: var(--r-link-color);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* 入れ子は左の線と一段小さい文字で、どの項目の下かを追いやすくする */
+.reveal .slides li > ul,
+.reveal .slides li > ol {
+  margin: 0.15em 0 0.3em 0.1em;
+  padding-left: 1.1em;
+  border-left: 3px solid color-mix(in srgb, var(--r-link-color) 25%, transparent);
+  font-size: 0.85em;
+  color: #555;
+}
+.reveal .slides li li {
+  margin: 0.15em 0;
+}
+.reveal .slides li > ul > li {
+  list-style-type: "– ";
+}
+.reveal .slides li > ul > li::marker {
+  color: #999;
+}

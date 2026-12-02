@@ -66,21 +66,24 @@
   text-align: center;
 }
 
-/* 入れ子は左の線と一段小さい文字で、どの項目の下かを追いやすくする */
+/* 入れ子は、縦線を使わず字下げ・サイズ・マーカーの形で階層を示す。
+   縦線は Quarto の引用（blockquote）と同じ見た目になるので避ける。
+   子のマーカーは親の本文の頭に揃え、親と同じ色の白抜きの丸にして
+   「同じ系統の一段下」と読めるようにする。
+   投影すると薄い文字は飛びやすいので、色は本文より少し淡い程度に留める。 */
 .reveal .slides li > ul,
 .reveal .slides li > ol {
-  margin: 0.15em 0 0.3em 0.1em;
-  padding-left: 1.1em;
-  border-left: 3px solid color-mix(in srgb, var(--r-link-color) 25%, transparent);
+  margin: 0.1em 0 0.35em 0;
+  padding-left: 0.9em;
   font-size: 0.85em;
-  color: #555;
+  color: #444;
 }
 .reveal .slides li li {
-  margin: 0.15em 0;
+  margin: 0.1em 0;
 }
 .reveal .slides li > ul > li {
-  list-style-type: "– ";
+  list-style-type: circle;
 }
 .reveal .slides li > ul > li::marker {
-  color: #999;
+  color: var(--r-link-color);
 }

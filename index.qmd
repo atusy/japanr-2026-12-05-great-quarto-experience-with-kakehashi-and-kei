@@ -86,7 +86,8 @@ Quartoやlitedownでレポートをコーディング
 #| fig-height: 3.5
 ggplot2::ggplot(penguins) +
   ggplot2::aes(
-    bill_len, bill_dep,
+    bill_len,
+    bill_dep,
     color = species
   ) +
   ggplot2::geom_point()
@@ -121,11 +122,8 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 ## フレームワーク化すれば？
 
-ですよね！！
-
-そのための**Language Server Protocol (LSP)** 仕様がある（[v3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)）
-
-クライアント（エディタなど）がサーバーにどうリクエストすると、どんなレスポンスをもらえるか定義してる
+* そのための[Language Server Protocol (LSP)](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)
+  * クライアント（エディタなど）がサーバーにどうリクエストすると、どんなレスポンスをもらえるか定義
 
 
 ## LSPを実装した言語サーバーたち
@@ -142,38 +140,32 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 ## じゃあQuartoも救われる？
 
-* [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)や[jolars/panache](https://github.com/jolars/panache)はR MarkdownやQuartoをサポート
+* QuartoやR Markdownをサポートする言語サーバーはある
 * でも……
     * [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)はR言語チャンクしか扱えない
     * [jolars/panache](https://github.com/jolars/panache)はチャンクの整形や診断くらいしかできない
 * もちろんこれらのアプローチは新フォーマットが出たら丸っと作りなおし
 
 
-## Positronがんばれ！
+## Posit助けて！
 
-それはそう……
-
-でも大人の事情とかあるんちゃうかな
-
-同じことできるならPositronじゃなくていいって言われるとつらい
-
+* Oakって言語サーバーの構想があるっぽいけど未リリース
 
 ## どうしよ？ {.center}
 
 [atusy/kakehashi](https://github.com/atusy/kakehashi)を使おう
 
 
-## [atusy/kakehashi](https://github.com/atusy/kakehashi)？！
+## [atusy/kakehashi](https://github.com/atusy/kakehashi)?!
 
 * 最高のエディタ体験の架け橋になるべく作った
 * 言語サーバーをプロキシする言語サーバー
-    * エディタ <-> kakehashi <-> その他の言語サーバー
+    * エディタ ⇔ kakehashi ⇔ その他の言語サーバー
 * チャンクなどを検出し、適切な言語サーバーにリクエストを中継できる
 
-つまり、Quartoの中のRだろうがPythonだろうが扱える
+つまり、Quartoの中のRだろうがPythonだろうがLuaだろうが扱える
 
-
-## 他とどう違う？
+## kakehashiのいいところ
 
 * R以外の任意の言語に対応可能
     * プロキシ先となる言語サーバーが必要
@@ -201,9 +193,10 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 atusyはもっぱらプロンプトエディタと化してる
 
-それでもTypeScriptで型定義とか使って会話を補助してる
+ただ、プロンプトの一部としてTypeScriptを使うことも
 
 ```ts
+// こういうシグネチャのRの関数作りたい
 type Param = { id: string };
 type Resp = { name: string; age: number };
 ```

@@ -1,9 +1,9 @@
 ---
 title: |
-  最高のQuarto執筆体験\
-  の架け橋を作るぞ
-pagetitle: "最高のQuarto執筆体験の架け橋を作るぞ"
-subtitle: "kakehashi & kei"
+  Quartoの執筆体験を\
+  最高にするぞ
+pagetitle: "Quartoの執筆体験を最高にするぞ"
+subtitle: "書く人に架け橋を、読む人に景観を"
 author: "atusy"
 format:
   revealjs:

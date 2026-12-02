@@ -95,13 +95,10 @@
 }
 
 /* ---- タイトルスライド ---- */
-/* サブタイトルは扱うツール名なので等幅にして名前の行と見分ける。
-   色や太さで主張するとタイトルと競うので、灰色で控えめにする */
+/* サブタイトルは灰色で控えめにし、タイトルと競わないようにする */
 .reveal .quarto-title-block .subtitle {
   margin-top: 0.4em;
-  font-family: var(--r-code-font);
   font-size: 1em;
-  letter-spacing: 0.05em;
   color: #666;
 }
 

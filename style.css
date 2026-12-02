@@ -87,3 +87,9 @@
 .reveal .slides li > ul > li::marker {
   color: var(--r-link-color);
 }
+
+/* ---- スライドの見出し ---- */
+/* 既定では見出しと本文の間がほとんどなく、本文が見出しに貼り付いて見えるので離す */
+.reveal .slides section > h2 {
+  margin-bottom: 0.7em;
+}

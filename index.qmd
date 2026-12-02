@@ -1,8 +1,5 @@
 ---
-title: |
-  最高のQuarto\
-  執筆体験を求めて
-pagetitle: "最高のQuarto執筆体験を求めて"
+title: "最高のQuarto体験を求めて"
 subtitle: "書く人に架け橋を、読む人に景観を"
 author: "atusy"
 format:

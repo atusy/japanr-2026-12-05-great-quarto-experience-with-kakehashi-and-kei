@@ -95,6 +95,12 @@
 }
 
 /* ---- タイトルスライド ---- */
+/* タイトルは1行に収まる大きさにして、折り返しで言葉が切れないようにする */
+.reveal .quarto-title-block h1.title {
+  font-size: 2em;
+  white-space: nowrap;
+}
+
 /* サブタイトルは灰色で控えめにし、タイトルと競わないようにする */
 .reveal .quarto-title-block .subtitle {
   margin-top: 0.4em;

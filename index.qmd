@@ -6,6 +6,7 @@ format:
   revealjs:
     css: style.css
     slide-number: true
+    pdf-separate-fragments: false
     hash-type: number
     code-line-numbers: false
     fig-align: center
@@ -282,7 +283,7 @@ penguins |>
 
 ## ENJOY! {.center}
 
-他にkakehashiでこんなことできる？ってアイデア待ってます
+kakehashiでこんなことできる？ってアイデア待ってます
 
 * <https://github.com/atusy/kakehashi>
 * <https://github.com/atusy/kei>

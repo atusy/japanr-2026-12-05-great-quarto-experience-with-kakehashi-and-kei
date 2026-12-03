@@ -28,6 +28,10 @@
   border: 1px solid #c9dcc8;
   border-radius: 4px;
 }
+/* 隣にコードを置くときは、reveal.js が画像に付ける上の余白を消して、コードと図の上端を揃える */
+.reveal .column-output-location .cell-output-display img {
+  margin-top: 0;
+}
 
 /* バナー画像は一言と組にして中央に置き、見出しと一言が同じ画面に収まる高さに抑える */
 .reveal .banner {

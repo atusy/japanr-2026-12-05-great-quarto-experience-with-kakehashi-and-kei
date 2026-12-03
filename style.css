@@ -29,6 +29,15 @@
   border-radius: 4px;
 }
 
+/* バナー画像は一言と組にして中央に置き、見出しと一言が同じ画面に収まる高さに抑える */
+.reveal .banner {
+  text-align: center;
+}
+.reveal .banner img.screenshot {
+  height: 360px;
+  margin: 0 auto 0.4em;
+}
+
 /* 長いURLを折り返す */
 .reveal .slides a {
   overflow-wrap: anywhere;

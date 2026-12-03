@@ -155,7 +155,11 @@ PositronやRStudioは独自の仕組みを持ち、他のエディタに応用�
 
 ## どうしよ？ {.center}
 
+::: {.banner}
+[![](images/kakehashi-social.png){.screenshot fig-alt="kakehashi: to the next stage of editor experience"}](https://github.com/atusy/kakehashi)
+
 [atusy/kakehashi](https://github.com/atusy/kakehashi)を使おう
+:::
 
 
 ## [atusy/kakehashi](https://github.com/atusy/kakehashi)?!

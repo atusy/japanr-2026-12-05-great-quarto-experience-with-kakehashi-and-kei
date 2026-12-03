@@ -4,6 +4,7 @@ subtitle: "書く人に架け橋を、読む人に景観を"
 author: "atusy"
 format:
   revealjs:
+    theme: [default, theme.scss]
     css: style.css
     slide-number: true
     pdf-separate-fragments: false

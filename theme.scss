@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+
+// 薄いグリーンの地に、深い緑のアクセントと緑みの墨色の文字を合わせる。
+// 真っ白な地より目に優しく、投影してもコントラストを保てる濃さに留める。
+$theme-bg: #eef5ec;
+$theme-ink: #1e2b23;
+$theme-accent: #2f7a4f;
+$theme-surface: #fafcf8;
+$theme-line: #c9dcc8;
+
+$body-bg: $theme-bg;
+$body-color: $theme-ink;
+$link-color: $theme-accent;
+$presentation-heading-color: #173524;
+$selection-bg: lighten($theme-accent, 45%);
+
+$code-block-bg: $theme-surface;
+$code-block-border-color: $theme-line;
+$code-color: darken($theme-accent, 8%);
+$code-bg: rgba($theme-accent, 0.08);

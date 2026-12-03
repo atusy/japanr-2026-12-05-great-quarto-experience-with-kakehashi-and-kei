@@ -18,8 +18,15 @@
 .reveal img.screenshot,
 .reveal video.screenshot {
   max-height: 560px;
-  border: 1px solid #ccc;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  border: 1px solid #c9dcc8;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgb(23 53 36 / 0.16);
+}
+
+/* 図は白地なので、コードブロックと同じ枠で囲んで緑の地から浮かせたカードに見せる */
+.reveal .cell-output-display img {
+  border: 1px solid #c9dcc8;
+  border-radius: 4px;
 }
 
 /* 長いURLを折り返す */
@@ -76,7 +83,7 @@
   margin: 0.1em 0 0.35em 0;
   padding-left: 0.9em;
   font-size: 0.85em;
-  color: #444;
+  color: #3d4f44;
 }
 .reveal .slides li li {
   margin: 0.1em 0;
@@ -105,7 +112,7 @@
 .reveal .quarto-title-block .subtitle {
   margin-top: 0.4em;
   font-size: 1em;
-  color: #666;
+  color: #5a6e61;
 }
 
 /* 名前はアイコンと並べて一つの署名にする */
